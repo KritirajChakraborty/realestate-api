@@ -23,7 +23,10 @@ mongoose
 const app = express();
 const corsOptions = {
   origin: [
-    'https://realestateapp-b8hgceye8-kritirajs-projects.vercel.app',
+    'https://realestateapp-kritirajs-projects.vercel.app',
+    'https://realestateapp-lovat.vercel.app/',
+    'https://realestateapp-exop4e2ok-kritirajs-projects.vercel.app/',
+    'https://realestateapp-git-main-kritirajs-projects.vercel.app/',
     'http://localhost:5173',
   ],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
