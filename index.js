@@ -8,6 +8,7 @@ import authRouter from './routes/auth.route.js';
 import listingRouter from './routes/listing.route.js';
 import reviewRouter from './routes/review.route.js';
 import newsletterRouter from './routes/newsletter.route.js';
+import mediaRouter from './routes/media.route.js';
 dotenv.config();
 
 mongoose
@@ -25,7 +26,7 @@ const corsOptions = {
     'https://realestateapp-b8hgceye8-kritirajs-projects.vercel.app',
     'http://localhost:5173',
   ],
-  methods: ['GET', 'POST', 'DELETE'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   credentials: true,
   allowedHeaders: ['Content-type', 'Authorization'],
 };
@@ -43,6 +44,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/listing', listingRouter);
 app.use('/api/review', reviewRouter);
 app.use('/api/newsletter', newsletterRouter);
+app.use('/api/media', mediaRouter);
 
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
