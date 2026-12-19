@@ -24,9 +24,10 @@ const app = express();
 const corsOptions = {
   origin: [
     'https://realestateapp-kritirajs-projects.vercel.app',
-    'https://realestateapp-lovat.vercel.app/',
-    'https://realestateapp-exop4e2ok-kritirajs-projects.vercel.app/',
-    'https://realestateapp-git-main-kritirajs-projects.vercel.app/',
+    'https://realestateapp-lovat.vercel.app',
+    'https://realestateapp-bufqj92wr-kritirajs-projects.vercel.app',
+    'https://realestateapp-git-main-kritirajs-projects.vercel.app',
+    'https://realestateapp-b8hgceye8-kritirajs-projects.vercel.app',
     'http://localhost:5173',
   ],
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -37,9 +38,11 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log('Server is LIVE...');
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'OK',
+    message: 'Server is running',
+  });
 });
 
 app.use('/api/user', userRouter);
@@ -57,4 +60,9 @@ app.use((err, req, res, next) => {
     statusCode,
     message,
   });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log('Server is LIVE...');
 });
